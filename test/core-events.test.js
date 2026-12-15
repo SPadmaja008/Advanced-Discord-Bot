@@ -65,6 +65,14 @@ test("core events: no unsolicited welcome, including when a welcome plugin owns 
 	assert.deepEqual(h.sent, []);
 });
 
+test("core events: level-up embed includes the bot avatar in its footer", async (t) => {
+	const h = fixture(t);
+	await messages.execute(h.message, h.client);
+	assert.equal(h.sent.length, 1);
+	const footer = h.sent[0].embeds[0].toJSON().footer;
+	assert.equal(footer.icon_url, h.client.user.displayAvatarURL());
+});
+
 test("core events: active levels plugin owns XP without suppressing message hooks", async (t) => {
 	const h = fixture(t);
 	h.client.pluginManager.plugins.set("adb-plugin-levels", { enabled: true });
